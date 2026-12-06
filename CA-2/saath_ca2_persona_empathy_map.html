@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saath: CA-2 Persona &amp; Empathy Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#0369A1; --primary-ink:#0C4A6E; --primary-soft:#E6F2FA; --bg:#F0F9FF;
+    --ink:#0F172A; --ink-2:#334155; --muted:#475569; --rule:#D5E3EE; --card:#FFFFFF;
+    --gain:#15803D; --gain-soft:#E8F5EC; --pain:#B91C1C; --pain-soft:#FBEAEA;
+    --warm:#A16207; --warm-soft:#FBF3E4;
+    --font:"Atkinson Hyperlegible","Segoe UI",system-ui,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#d9e2ea}
+  body{font-family:var(--font);color:var(--ink);font-size:7.9pt;line-height:1.36;
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{width:297mm;height:210mm;margin:16px auto;background:var(--bg);padding:7mm 8mm 5.5mm;
+         display:grid;grid-template-rows:auto 1fr auto;gap:3.2mm;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  /* header */
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid var(--primary-ink);padding-bottom:2.2mm}
+  .kicker{font-size:7pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+  h1{font-size:16pt;line-height:1.1;color:var(--primary-ink);margin-top:.8mm}
+  h1 em{font-style:italic;font-weight:400}
+  .meta{text-align:right;font-size:7pt;color:var(--muted);line-height:1.45}
+  .meta b{color:var(--ink-2)}
+  .badge{display:inline-block;background:var(--warm-soft);color:var(--warm);border:1px solid #E9D3A6;border-radius:1.2mm;
+         padding:.4mm 1.8mm;font-weight:700;font-size:6.6pt;letter-spacing:.04em;margin-bottom:.8mm}
+  /* body grid */
+  main{display:grid;grid-template-columns:96mm 1fr;gap:3.5mm;min-height:0}
+  .col{display:flex;flex-direction:column;gap:2.2mm;min-height:0}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:2mm;padding:2.2mm 3mm}
+  h2{font-size:7pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:1.2mm;display:flex;align-items:center;gap:1.4mm}
+  h2 svg{width:3.2mm;height:3.2mm;flex:none}
+  ul{list-style:none}
+  li{position:relative;padding-left:2.8mm;margin-bottom:.7mm}
+  li::before{content:"";position:absolute;left:.4mm;top:1.45mm;width:1.1mm;height:1.1mm;border-radius:50%;background:currentColor;opacity:.45}
+  .ev{font-size:5.9pt;color:#64748B;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+  /* persona */
+  .who{display:grid;grid-template-columns:21mm 1fr;gap:2.6mm;align-items:center}
+  .who svg{width:21mm;height:21mm;display:block}
+  .name{font-size:12.5pt;font-weight:700;color:var(--primary-ink);line-height:1.1}
+  .role{font-size:7.4pt;color:var(--ink-2);margin:.5mm 0 1.2mm}
+  .tags{display:flex;flex-wrap:wrap;gap:.9mm}
+  .tag{font-size:6.3pt;background:var(--primary-soft);color:var(--primary-ink);border-radius:1mm;padding:.25mm 1.4mm;white-space:nowrap}
+  .quote{font-size:8.6pt;font-style:italic;color:var(--primary-ink);border-left:2px solid var(--primary);padding:.4mm 0 .4mm 2.2mm;margin:2.2mm 0 0}
+  .quote small{display:block;font-style:normal;font-size:6pt;color:var(--muted);margin-top:.5mm}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+  .goals li{color:var(--gain)} .goals li span{color:var(--ink)}
+  .frus li{color:var(--pain)} .frus li span{color:var(--ink)}
+  .arjun{border-left:3px solid var(--warm)}
+  .arjun .who{grid-template-columns:13mm 1fr}
+  .arjun .who svg{width:13mm;height:13mm}
+  .arjun .name{font-size:10pt}
+  .arjun h2{color:var(--warm)}
+  /* scenario */
+  .scenario{background:var(--primary-ink);color:#fff;border-radius:2mm;padding:2.4mm 3.2mm;display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:center}
+  .scenario .time{font-size:13pt;font-weight:700;line-height:1;border-right:1px solid rgba(255,255,255,.35);padding-right:3mm}
+  .scenario .time small{display:block;font-size:6.2pt;font-weight:400;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:.8mm}
+  .scenario p{font-size:8.2pt;line-height:1.4}
+  .scenario b{color:#BAE6FD}
+  .scenario .ev{color:#BAE6FD}
+  /* empathy map */
+  .map{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2mm;flex:1;min-height:0}
+  .q{background:var(--card);border:1px solid var(--rule);border-radius:2mm;padding:2.4mm 3mm}
+  .q:nth-child(2),.q:nth-child(4){padding-left:8.5mm}
+  .q:nth-child(1),.q:nth-child(3){padding-right:9mm}
+  .q .lead{font-size:6.6pt;color:var(--muted);margin:-.6mm 0 1.1mm}
+  .say li{font-style:italic}
+  .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15mm;height:15mm;border-radius:50%;
+       background:var(--bg);border:2px solid var(--primary);display:flex;align-items:center;justify-content:center}
+  .hub svg{width:11mm;height:11mm}
+  .pg{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+  .pain{background:var(--pain-soft);border-color:#F1C9C9}
+  .pain h2{color:var(--pain)}
+  .gain{background:var(--gain-soft);border-color:#C4E3CE}
+  .gain h2{color:var(--gain)}
+  .hmw{background:var(--card);border:1.5px solid var(--primary);border-radius:2mm;padding:2.2mm 3.2mm;display:grid;grid-template-columns:1fr 1.35fr;gap:4mm}
+  .hmw p{font-size:8pt}
+  .hmw .big{font-size:9.2pt;font-weight:700;color:var(--primary-ink);line-height:1.3}
+  footer{font-size:5.9pt;color:var(--muted);display:flex;justify-content:space-between;gap:6mm;border-top:1px solid var(--rule);padding-top:1.4mm;line-height:1.35}
+  footer b{color:var(--ink-2)}
+  @page{size:A4 landscape;margin:0}
+  @media print{html{background:none}.sheet{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div>
+    <div class="kicker">PID803 · Product Design Studio-II · CA-2 · Persona &amp; Empathy Map</div>
+    <h1>Mohinder, 72, and the call that says <em>"tell no one"</em></h1>
+  </div>
+  <div class="meta">
+    <span class="badge">COMPOSITE PERSONA · BUILT FROM 10 DOCUMENTED ACCOUNTS (CA-1 §12)</span><br>
+    <b>Saath</b>: trusted-person safety for elderly UPI users<br>
+    Swastik Singh · 12320353 · Instructor: Shreeya Singh · Dec 2026
+  </div>
+</header>
+
+<main>
+  <!-- LEFT: PERSONAS -->
+  <div class="col">
+    <section class="card">
+      <div class="who">
+        <svg viewBox="0 0 80 80" role="img" aria-label="Illustration of an older man with grey hair, glasses and a moustache">
+          <circle cx="40" cy="40" r="40" fill="#E6F2FA"/>
+          <path d="M14 80c2-15 12-22 26-22s24 7 26 22z" fill="#0369A1"/>
+          <path d="M33 58h14v-7H33z" fill="#D9A57A"/>
+          <ellipse cx="40" cy="38" rx="15" ry="17" fill="#E2B48B"/>
+          <path d="M25 33c0-11 7-17 15-17s15 6 15 17c-2-5-6-8-15-8s-13 3-15 8z" fill="#CBD5E1"/>
+          <circle cx="34" cy="38" r="4.2" fill="none" stroke="#334155" stroke-width="1.4"/>
+          <circle cx="46" cy="38" r="4.2" fill="none" stroke="#334155" stroke-width="1.4"/>
+          <path d="M38.2 38h3.6" stroke="#334155" stroke-width="1.4"/>
+          <path d="M34 47c2.2 1.6 9.8 1.6 12 0-1.2 2.6-10.8 2.6-12 0z" fill="#E5E7EB" stroke="#CBD5E1" stroke-width=".8"/>
+        </svg>
+        <div>
+          <div class="name">Mohinder Pal Arora</div>
+          <div class="role">72 · Retired government-school teacher · Jalandhar, Punjab</div>
+          <div class="tags">
+            <span class="tag">Lives with wife</span><span class="tag">Son in Pune</span>
+            <span class="tag">Pension + FDs</span><span class="tag">Android · GPay</span>
+            <span class="tag">Punjabi, Hindi · basic English</span>
+          </div>
+        </div>
+      </div>
+      <p class="quote">"The sabziwala I can pay myself. For anything big, I wait for Arjun to call back."
+        <small>Illustrative quote, synthesised from S2 and S4</small></p>
+    </section>
+
+    <section class="card two">
+      <div class="goals">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Goals</h2>
+        <ul>
+          <li><span>Pay his own bills and offerings without asking anyone <span class="ev">S2 O1</span></span></li>
+          <li><span>Keep savings safe for medical needs <span class="ev">F1</span></span></li>
+          <li><span>Not be a burden on a busy son</span></li>
+          <li><span>Feel modern, not "left behind" <span class="ev">S2</span></span></li>
+        </ul>
+      </div>
+      <div class="frus">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Frustrations</h2>
+        <ul>
+          <li><span>One typo could send money to a stranger <span class="ev">S1</span></span></li>
+          <li><span>English screens; too many steps to remember</span></li>
+          <li><span>Daily scam news makes him distrust the app <span class="ev">S6</span></span></li>
+          <li><span>Help often means "give it to me, Papa" <span class="ev">S3 S4</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 19h16M4 12h10M4 5h16"/></svg>Behaviours &amp; workarounds</h2>
+      <ul>
+        <li>Uses UPI for small, familiar payments; avoids it for anything new or large</li>
+        <li>Keeps UPI IDs and his son's number in a paper diary</li>
+        <li>Calls Arjun before unusual payments, <b>if</b> Arjun picks up <span class="ev">S2 F2</span></li>
+        <li>Lets family do big transfers; this protects the money but takes away control <span class="ev">S4</span></li>
+      </ul>
+    </section>
+
+    <section class="card arjun">
+      <div class="who">
+        <svg viewBox="0 0 80 80" role="img" aria-label="Illustration of a younger man with dark hair">
+          <circle cx="40" cy="40" r="40" fill="#FBF3E4"/>
+          <path d="M14 80c2-15 12-22 26-22s24 7 26 22z" fill="#A16207"/>
+          <ellipse cx="40" cy="38" rx="15" ry="17" fill="#C98E62"/>
+          <path d="M25 34c0-12 7-18 15-18s15 6 15 18c-3-7-8-9-15-9s-12 2-15 9z" fill="#1E293B"/>
+        </svg>
+        <div>
+          <h2 style="margin-bottom:.4mm">Trusted person (secondary user)</h2>
+          <div class="name">Arjun Arora, 38</div>
+          <div class="role" style="margin-bottom:0">Product manager · Pune · 1,600 km away</div>
+        </div>
+      </div>
+      <ul style="margin-top:1.4mm;display:grid;grid-template-columns:1fr 1fr;column-gap:3mm">
+        <li><b>Wants</b> his parents safe without policing their money</li>
+        <li><b>Struggles:</b> phone on silent in back-to-back meetings; hears about trouble after it's over <span class="ev">F1</span></li>
+        <li><b>Fears</b> scammers keeping him out, or pretending to be him <span class="ev">F1</span></li>
+        <li><b>Needs</b> who, how much and why it looks risky, in about 30 seconds</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- RIGHT: EMPATHY MAP -->
+  <div class="col">
+    <section class="scenario">
+      <div class="time">11:40<small>A weekday</small></div>
+      <p>His wife is at the gurdwara. A <b>video call from "CBI officer Sharma"</b> says Mohinder's Aadhaar is linked to a money-laundering case. To "clear his name" he must move <b>₹3.8 lakh to an "RBI verification account" within the hour</b>, stay on camera, and <b>tell no one, not even his son</b>. <span class="ev">S5 O2 · CA-1 §6</span></p>
+    </section>
+
+    <div class="map">
+      <section class="q say">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Says</h2>
+        <p class="lead">What he says out loud during the call</p>
+        <ul>
+          <li>"Sir, I have never done anything wrong in my life."</li>
+          <li>"Can I just call my son first?"</li>
+          <li>"I don't know how to send such a big amount."</li>
+          <li>"Please, I will cooperate. Don't arrest me."</li>
+        </ul>
+      </section>
+      <section class="q">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 20h6M10 23h4"/></svg>Thinks</h2>
+        <p class="lead">What he doesn't say aloud</p>
+        <ul>
+          <li>"If this is real and I hang up, it will get worse."</li>
+          <li>"The uniform, the FIR, the stamp all look official." <span class="ev">CA-1 §6</span></li>
+          <li>"Arjun is busy. Why drag him into this shame?"</li>
+          <li>"I was a teacher for 35 years. How could I be fooled?" <span class="ev">CA-1 P1</span></li>
+        </ul>
+      </section>
+      <section class="q">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a2 2 0 1 1 4 0v5m0-1V4a2 2 0 1 1 4 0v7m0-2a2 2 0 1 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Does</h2>
+        <p class="lead">What he does</p>
+        <ul>
+          <li>Stays on video for hours and doesn't hang up when told not to <span class="ev">S5</span></li>
+          <li>Opens the app and adds a <b>new payee</b> read out by the caller</li>
+          <li>Tries to call Arjun once and gets no answer; doesn't try again</li>
+          <li>Splits the transfer into parts "as per procedure"</li>
+        </ul>
+      </section>
+      <section class="q">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Feels</h2>
+        <p class="lead">How he feels</p>
+        <ul>
+          <li><b>Afraid</b> of arrest and of disgrace in the family</li>
+          <li><b>Alone</b>: cut off from the one person he'd normally ask <span class="ev">O2</span></li>
+          <li><b>Rushed</b> by the one-hour deadline</li>
+          <li><b>Ashamed</b> afterwards, which delays telling anyone <span class="ev">CA-1 P4</span></li>
+        </ul>
+      </section>
+      <div class="hub" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><ellipse cx="40" cy="42" rx="17" ry="19" fill="#E2B48B"/><path d="M23 37c0-12 8-19 17-19s17 7 17 19c-2-5-7-9-17-9s-15 4-17 9z" fill="#CBD5E1"/><circle cx="34" cy="42" r="4.2" fill="none" stroke="#334155" stroke-width="1.6"/><circle cx="46" cy="42" r="4.2" fill="none" stroke="#334155" stroke-width="1.6"/><path d="M35 53q5-3 10 0" stroke="#334155" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <div class="pg">
+      <section class="card pain">
+        <h2>Pains</h2>
+        <ul>
+          <li>No one he trusts is involved at the moment of payment</li>
+          <li>The payment is instant and final; there's no way back <span class="ev">S1</span></li>
+          <li>App warnings are read alone, while the scammer watches</li>
+        </ul>
+      </section>
+      <section class="card gain">
+        <h2>Gains</h2>
+        <ul>
+          <li>A way to bring Arjun in that a caller can't forbid</li>
+          <li>Time to cancel, and plain Punjabi or Hindi messages</li>
+          <li>Small everyday payments stay fast and fully his own</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="hmw">
+      <p><b style="color:var(--primary)">INSIGHT</b><br>Mohinder already relies on Arjun for big decisions. The scam works by cutting Arjun out at exactly that moment. Today's protection either leaves Mohinder alone with a warning or takes his money out of his hands.</p>
+      <p class="big"><span style="font-size:6.8pt;letter-spacing:.1em;color:var(--primary)">HOW MIGHT WE</span><br>let Mohinder bring Arjun in before a risky payment, fast enough to beat the scammer's pressure, while everyday money stays his own to manage?</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span><b>Research integrity.</b> Mohinder and Arjun are <b>fictional composites</b>. Names, scenario and quotes are illustrative, not real people's words. Evidence codes (S1–S6 seniors, F1–F2 family, O1–O2 context) point to the documented accounts in CA-1 §12, drawn from Shanmugasundaram (2024), <i>UPI adoption among senior citizens in India</i>, Univ. of Jyväskylä (CC BY 4.0); ThePrint (9 Jun 2025); and WBAY (9 May 2025).</span>
+  <span style="white-space:nowrap">Saath · CA-2 · 1 / 1</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saath: CA-1 Problem Discovery &amp; Research</title>
+<style>
+  :root{
+    --ink:#1b2230; --ink-2:#3b4454; --ink-3:#687182; --rule:#d8dce2; --rule-2:#eceef1;
+    --paper:#fff; --tint:#f5f6f8;
+    --accent:#8a3d1f; --accent-soft:#f7ece6;
+    --sec:#2f5597; --sec-soft:#e8eef8;
+    --ana:#5b4a86; --ana-soft:#efecf6;
+    --pend:#8a3b3b; --pend-soft:#f8eaea;
+    --ok:#2c6b46; --ok-soft:#e7f2ea;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{background:#e9ebee}
+  body{margin:0;color:var(--ink);font-family:var(--sans);font-size:10.3pt;line-height:1.55;background:#e9ebee;
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .doc{max-width:210mm;margin:24px auto;background:var(--paper);box-shadow:0 1px 6px rgba(0,0,0,.12)}
+  .page{padding:19mm 18mm 17mm}
+  .break{break-before:page}
+  .flow h2{margin-top:7mm}
+  @media print{.flow{padding-top:2mm}}
+  h2,h3{break-after:avoid-page;break-inside:avoid} table,blockquote,.box{break-inside:auto} .chain,.stat,.grid2 blockquote{break-inside:avoid}
+  h1,h2,h3{font-family:var(--serif);font-weight:normal;line-height:1.2;margin:0;color:var(--ink)}
+  h2{font-size:19pt;margin:0 0 4mm;break-after:avoid}
+  h2 .num{display:block;color:var(--accent);font-family:var(--sans);font-size:9.5pt;font-weight:600;letter-spacing:.09em;margin-bottom:1.5mm}
+  h3{font-size:12.5pt;margin:6mm 0 2mm;break-after:avoid}
+  h4{font-family:var(--sans);font-size:9.5pt;font-weight:650;margin:4mm 0 1.5mm;break-after:avoid}
+  p{margin:0 0 2.6mm}
+  ul,ol{margin:0 0 3mm;padding-left:5.5mm}
+  li{margin:0 0 1.1mm}
+  a{color:var(--sec);text-decoration:none;border-bottom:1px solid rgba(47,85,151,.3)}
+  sup.c a{border:0;font-size:7.4pt;font-weight:600}
+  .lede{font-size:11.2pt;color:var(--ink-2)}
+  .muted{color:var(--ink-3)} .small{font-size:8.8pt}
+  .chip{display:inline-block;font-family:var(--sans);font-size:7.6pt;font-weight:650;letter-spacing:.05em;text-transform:uppercase;
+        padding:.5mm 2mm;border-radius:2mm;margin-right:1.5mm;vertical-align:1px}
+  .chip.sec{background:var(--sec-soft);color:var(--sec)}
+  .chip.ana{background:var(--ana-soft);color:var(--ana)}
+  .chip.pend{background:var(--pend-soft);color:var(--pend)}
+  .chip.ok{background:var(--ok-soft);color:var(--ok)}
+  table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.8pt;line-height:1.45}
+  th,td{border:1px solid var(--rule);padding:1.8mm 2.2mm;vertical-align:top;text-align:left}
+  th{background:var(--tint);font-weight:650;font-size:8.3pt}
+  tr{break-inside:avoid}
+  td.k{font-weight:650;background:#fafbfc;width:24%}
+  .box{border:1px solid var(--rule);border-left:3px solid var(--accent);background:var(--accent-soft);padding:3mm 4mm;margin:3mm 0 4mm;break-inside:avoid}
+  .box.note{border-left-color:var(--pend);background:var(--pend-soft)}
+  .box.sec{border-left-color:var(--sec);background:var(--sec-soft)}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  blockquote{margin:0 0 3mm;padding:2.2mm 3.5mm;border-left:2px solid var(--rule);font-family:var(--serif);font-size:10.4pt;color:var(--ink-2);break-inside:avoid}
+  blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:8pt;color:var(--ink-3);margin-top:1mm}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm}
+  .stat{border:1px solid var(--rule);padding:3mm;break-inside:avoid}
+  .stat b{display:block;font-family:var(--serif);font-size:17pt;font-weight:normal;color:var(--accent);line-height:1.1;margin-bottom:1mm}
+  .stat span{font-size:8.6pt;color:var(--ink-2)}
+  .chain{display:flex;gap:1.5mm;margin:3mm 0 4mm;break-inside:avoid}
+  .chain div{flex:1;border:1px solid var(--rule);background:var(--tint);padding:2.2mm;font-size:8.3pt;line-height:1.35;position:relative}
+  .chain div b{display:block;font-size:8.8pt;color:var(--accent);margin-bottom:.8mm}
+  .chain div.hot{background:var(--accent-soft);border-color:var(--accent)}
+  .score td,.score th{text-align:center}
+  .score td:first-child,.score th:first-child{text-align:left}
+  .score .tot{font-weight:700}
+  .win{background:var(--ok-soft)}
+  .blank td{height:11mm}
+  /* cover */
+  .cover{min-height:260mm;display:flex;flex-direction:column;padding:26mm 22mm 20mm}
+  .cover .kicker{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:650}
+  .cover h1{font-size:34pt;margin:8mm 0 4mm;line-height:1.08}
+  .cover .sub{font-size:12.5pt;color:var(--ink-2);max-width:150mm;margin:0}
+  .cover dl{display:grid;grid-template-columns:42mm 1fr;gap:2mm 4mm;margin:14mm 0 0;font-size:10pt}
+  .cover dt{color:var(--ink-3)} .cover dd{margin:0}
+  .cover .foot{margin-top:auto}
+  .toc{list-style:none;padding:0;columns:2;column-gap:10mm;font-size:9.4pt}
+  .toc li{break-inside:avoid;margin-bottom:1.6mm}
+  .toc span{display:inline-block;width:7mm;color:var(--accent);font-weight:650}
+  ol.refs{font-size:8.5pt;padding-left:6mm} ol.refs li{margin-bottom:1.6mm;word-break:break-word}
+  @page{size:A4;margin:0}
+  @page{
+    @bottom-center{content:"Saath · CA-1 Problem Discovery & Research · Page " counter(page) " of " counter(pages);
+      font-family:"Segoe UI",Arial,sans-serif;font-size:7.5pt;color:#8a92a0;margin-bottom:7mm}
+  }
+  @page:first{@bottom-center{content:none}}
+  @media print{
+    html,body{background:#fff}
+    .doc{margin:0;box-shadow:none;max-width:none}
+    @page{margin:12mm 0 14mm}
+    @page:first{margin:0}
+    .page{padding-top:6mm}
+    .cover{padding-top:30mm}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- COVER -->
+<section class="cover">
+  <div class="kicker">PID803 · Product Design Studio-II · CA-1</div>
+  <h1>Saath: when scammers isolate elderly UPI users</h1>
+  <p class="sub">Problem discovery and research: horizontal research across older adults' everyday digital money tasks, vertical research into the most serious problem area, three shortlisted problem statements and one final selected problem.</p>
+  <dl>
+    <dt>Student name</dt><dd>Swastik Singh</dd>
+    <dt>Registration no.</dt><dd>12320353</dd>
+    <dt>Group partner</dt><dd>__________________</dd>
+    <dt>Course</dt><dd>PID803, Product Design Studio-II</dd>
+    <dt>Instructor</dt><dd>Shreeya Singh</dd>
+    <dt>Assessment</dt><dd>CA-1: Problem Discovery &amp; Research (revised topic, approved by the instructor)</dd>
+    <dt>Date</dt><dd>December 2026</dd>
+  </dl>
+  <div class="foot">
+    <div class="box note small">
+      <p><strong>How to read the evidence in this report.</strong> Every claim carries a label:</p>
+      <p><span class="chip sec">Secondary</span>published sources: a peer-supervised interview study, official documents, press reports.<br>
+         <span class="chip ana">Analysis</span>our interpretation of that evidence.<br>
+         <span class="chip pend">Field: pending</span>primary field evidence the team still has to collect. These slots are deliberately left blank, and nothing in them is invented.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENTS -->
+<section class="page break">
+  <h2><span class="num">CONTENTS</span>What this report covers</h2>
+  <ul class="toc">
+    <li><span>1</span>Summary</li>
+    <li><span>2</span>Why we changed topic</li>
+    <li><span>3</span>Research approach</li>
+    <li><span>4</span>01 · Horizontal research: 7 problem areas</li>
+    <li><span>5</span>02 · Vertical research: going deeper</li>
+    <li><span>6</span>How the scam works</li>
+    <li><span>7</span>What older adults say</li>
+    <li><span>8</span>03 · Three shortlisted problem statements</li>
+    <li><span>9</span>04 · Prioritisation and the final problem</li>
+    <li><span>10</span>05 · Evidence summary</li>
+    <li><span>11</span>Existing solutions and the gap</li>
+    <li><span>12</span>User accounts log</li>
+    <li><span>13</span>Limitations</li>
+    <li><span>14</span>Next steps</li>
+    <li><span>15</span>References</li>
+  </ul>
+
+  <h2 style="margin-top:9mm"><span class="num">1 · SUMMARY</span>The problem in one page</h2>
+  <p class="lede">Older adults in India are moving onto UPI. They are also the group that scammers target with the most damaging fraud: phone and video calls from fake police, CBI or bank officials. These calls frighten the person, <strong>cut them off from their family</strong> and push them into large transfers.</p>
+  <div class="grid2">
+    <div class="stat"><b>₹22,931 cr</b><span>lost across 28 lakh fraud reports in 2025, up from ₹551 cr in 2021 (RBI, NCRP data)<sup class="c"><a href="#r1">[1]</a></sup></span></div>
+    <div class="stat"><b>98.5%</b><span>of fraud value is in transfers of ₹10,000 or more, which are only ~45% of cases<sup class="c"><a href="#r1">[1]</a></sup></span></div>
+    <div class="stat"><b>1.03 lakh</b><span>senior citizens filed financial cyber-fraud complaints worth ~₹4,005 cr in 2025 (MHA, as reported)<sup class="c"><a href="#r2">[2]</a></sup></span></div>
+    <div class="stat"><b>45 of 60</b><span>active high-value "digital arrest" cases in Delhi had elderly victims (Delhi police IFSO, as reported)<sup class="c"><a href="#r4">[4]</a></sup></span></div>
+  </div>
+  <p>We looked broadly at seven problem areas in older adults' everyday digital money tasks, then studied three in depth. Each was scored on the CA-1 criteria: user impact, frequency, gap in existing solutions and feasibility. The selected problem is:</p>
+  <div class="box">
+    <p><strong>Selected problem.</strong> Older UPI users, especially those living apart from their children, are frightened and isolated by impersonation scammers into large, irreversible transfers. Existing tools warn the senior <em>alone</em> or step in only <em>after</em> the money is gone. Nothing brings a person they trust back into the decision at the moment of payment.</p>
+  </div>
+  <p class="small muted">The RBI's April 2026 discussion paper proposes a mandatory "trusted person" for customers aged 70+ on transfers above ₹50,000<sup class="c"><a href="#r1">[1]</a></sup>, but it does not define how that would work for users. That gap is what CA-2 to CA-4 will design for.</p>
+</section>
+
+<!-- WHY CHANGE -->
+<section class="page flow">
+  <h2><span class="num">2 · WHY WE CHANGED TOPIC</span>From group projects to elderly payment safety</h2>
+  <p>Our first CA-1 explored a "Group Project Bottleneck Detector" for student teams. That report found that the problem rested almost entirely on hypotheses: eight of its ten pain points had no supporting evidence, and student task-tracking is already crowded with tools such as Asana, Trello, Notion and ClickUp. With the instructor's approval, we restarted problem discovery on a topic with:</p>
+  <ul>
+    <li><strong>Higher stakes for users.</strong> People lose life savings, and the health effects are documented<sup class="c"><a href="#r4">[4]</a></sup>.</li>
+    <li><strong>More evidence to start from.</strong> There are official statistics, a published interview study with older UPI users and named victim accounts.</li>
+    <li><strong>A clear, current opening.</strong> A regulator has proposed a safeguard but left its user experience undefined.</li>
+    <li><strong>Users we can reach.</strong> Grandparents, neighbours and retired campus staff, and their adult children.</li>
+  </ul>
+  <p>One idea carries over from our CA-2 work: helping people <em>without making them feel monitored</em>. Here it becomes the central design tension, between protecting older users and respecting their independence.</p>
+
+  <h2 style="margin-top:8mm"><span class="num">3 · RESEARCH APPROACH</span>How we followed the brief</h2>
+  <table>
+    <tr><th style="width:24%">Brief step</th><th>What we did</th><th style="width:22%">Evidence type</th></tr>
+    <tr><td class="k">01 Horizontal research</td><td>Looked broadly at older adults' everyday digital money tasks: paying, proving identity for a pension, fixing errors, reporting fraud, getting help. Listed 7 problem areas with the user, the difficulty and the current workaround.</td><td><span class="chip sec">Secondary</span><span class="chip pend">Field: pending</span></td></tr>
+    <tr><td class="k">02 Vertical research</td><td>Went deeper on 3 areas using the brief's six questions (user, context, behaviour, pain point, workaround, evidence). Drew on a published study of 17 semi-structured interviews with seniors on UPI<sup class="c"><a href="#r3">[3]</a></sup>, named victim accounts<sup class="c"><a href="#r4">[4]</a></sup> and police case reports.</td><td><span class="chip sec">Secondary</span></td></tr>
+    <tr><td class="k">User accounts</td><td>Logged 10 documented accounts in §12: 6 seniors, 2 family members and 2 context sources. Our own local conversations are recommended as an addition.</td><td><span class="chip sec">Secondary</span><span class="chip pend">Own interactions: recommended</span></td></tr>
+    <tr><td class="k">03 Shortlist</td><td>Three problem statements, each naming the user and the problem.</td><td><span class="chip ana">Analysis</span></td></tr>
+    <tr><td class="k">04 Finalise</td><td>Scored on impact, frequency, solution gap and feasibility, then selected one.</td><td><span class="chip ana">Analysis</span></td></tr>
+    <tr><td class="k">05 Evidence</td><td>Quotes, statistics, the scam sequence, existing solutions and policy context.</td><td><span class="chip sec">Secondary</span></td></tr>
+  </table>
+  <div class="box note small">
+    <p><strong>Field research rule.</strong> The brief asks for problems based on evidence, not assumptions, and warns against jumping to a solution. This report therefore stops at the problem. Product ideas appear only as a note on what CA-2 and later stages should explore.</p>
+  </div>
+</section>
+
+<!-- HORIZONTAL -->
+<section class="page flow">
+  <h2><span class="num">4 · 01 HORIZONTAL RESEARCH</span>Seven problem areas</h2>
+  <p>The scope was <strong>older adults (60+) handling money and identity tasks digitally</strong>. For each area we asked the brief's questions: what people are doing, what is difficult, how they work around it and what evidence exists.</p>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:17%">Problem area</th><th style="width:13%">Who</th><th>What is difficult</th><th style="width:19%">Workaround seen</th><th style="width:15%">Evidence</th></tr>
+    <tr><td>P1</td><td><strong>Scam-coerced large transfers</strong> ("digital arrest", fake police or bank officials)</td><td>Seniors, often living apart from their children</td><td>The caller creates fear, keeps the person on a video call for hours, forbids telling anyone and directs transfers to "safe" accounts. Educated, aware people are also caught.</td><td>Hoping to recognise a scam; awareness campaigns; reporting afterwards</td><td><span class="chip sec">Secondary</span> [1][2][4][6–9]</td></tr>
+    <tr><td>P2</td><td><strong>Fear of irreversible mistakes</strong> (wrong number, wrong account)</td><td>Seniors new to UPI</td><td>The fear that one typo sends money to a stranger for good. Recovery is slow and unclear: app, then bank, then NPCI, over days to weeks.</td><td>Avoiding UPI; using cash; asking family to pay instead</td><td><span class="chip sec">Secondary</span> [3][12]</td></tr>
+    <tr><td>P3</td><td><strong>Language and step complexity</strong> in payment apps</td><td>Seniors with limited English or lower confidence</td><td>English-first apps; many steps to remember in order; small keyboards plus declining eyesight lead to typing errors</td><td>Relying on a child to set up and memorise the steps</td><td><span class="chip sec">Secondary</span> [3]</td></tr>
+    <tr><td>P4</td><td><strong>Reporting and recovering after fraud</strong></td><td>Victims and families</td><td>Few seniors know how to report (one analysis suggests ~8%); speed is critical; shame delays reporting; recovery is partial</td><td>Telling family late; calling the bank; 1930 if they know it</td><td><span class="chip sec">Secondary</span> [4][5][10]</td></tr>
+    <tr><td>P5</td><td><strong>Help that removes independence</strong></td><td>Seniors and adult children</td><td>The safest help today means handing over cards, PINs or payments entirely. Some children discourage parents from learning at all.</td><td>Grandchildren withdraw cash; children pay on their behalf</td><td><span class="chip sec">Secondary</span> [3]</td></tr>
+    <tr><td>P6</td><td><strong>Digital life certificate</strong> (Jeevan Pramaan) for pension</td><td>Pensioners</td><td>Fingerprint or face authentication fails with age; data mismatches lead to rejection; face authentication needs an Android smartphone</td><td>Doorstep IPPB service; bank visits; an authorised agent</td><td><span class="chip sec">Secondary</span> [13]</td></tr>
+    <tr><td>P7</td><td><strong>Shared or feature-phone access</strong></td><td>Rural and older women</td><td>Couples share one smartphone; feature phones can't run the apps needed</td><td>Using a family member's phone</td><td><span class="chip sec">Secondary</span> [14]</td></tr>
+  </table>
+  <p class="small"><span class="chip ana">Analysis</span>P1–P5 are linked. Fear (P2) and complexity (P3) push seniors to rely on family (P5). Scammers exploit the moments when family <em>isn't</em> there (P1), and slow reporting (P4) means the money rarely comes back. P6 and P7 are real but sit further from payments.</p>
+  <div class="box note small"><p><span class="chip pend">Field: pending</span>The brief asks teams to go outside and observe. Before submission, add 2–3 observations from a local market, bank branch or ATM queue to this table (for example: who is helping whom pay, who is queuing to withdraw cash, what posters warn about). Photograph contexts only, never people's screens.</p></div>
+</section>
+
+<!-- VERTICAL -->
+<section class="page flow">
+  <h2><span class="num">5 · 02 VERTICAL RESEARCH</span>Going deeper on three areas</h2>
+  <p>We chose P1, P2 and P4 for deeper study because they had the most evidence and the most direct financial harm. P3 and P5 feed into all three.</p>
+
+  <h3>P1: Scam-coerced large transfers</h3>
+  <table>
+    <tr><td class="k">User</td><td>Retired people aged 65–85: teachers, bankers, government officers, doctors, professors. Many are financially comfortable and live apart from their children. <em>"Seniors living without kids are generally targeted"</em>, according to the head of Delhi police's IFSO<sup class="c"><a href="#r4">[4]</a></sup>.</td></tr>
+    <tr><td class="k">Context</td><td>At home, alone, during the day. It starts with an unexpected call or video call claiming to be police, CBI, customs, a bank or an electricity board.</td></tr>
+    <tr><td class="k">Behaviour</td><td>The person complies out of fear. They stay on the call for hours or days, move money to accounts the caller names, and often make several large transfers.</td></tr>
+    <tr><td class="k">Pain point</td><td>They are cut off from family at the very moment they need a second opinion. Payments are instant and final. Warnings in apps are read alone, sometimes while the scammer is still talking.</td></tr>
+    <tr><td class="k">Workaround</td><td>Awareness drives; the family finds out after the loss; reporting to 1930.</td></tr>
+    <tr><td class="k">Evidence</td><td>Reported cases: a 72-year-old retired teacher lost ₹1.61 cr (Mumbai area)<sup class="c"><a href="#r6">[6]</a></sup>; a 71-year-old in Hyderabad lost ~₹2 cr<sup class="c"><a href="#r7">[7]</a></sup>; an 80-year-old in Delhi lost ₹42 lakh on a continuous video call<sup class="c"><a href="#r8">[8]</a></sup>; an 83-year-old in Panchkula lost ₹57.9 lakh over three days<sup class="c"><a href="#r9">[9]</a></sup>. A 75-year-old retired banker lost ₹20 lakh despite being described as highly aware of such crimes<sup class="c"><a href="#r4">[4]</a></sup>.</td></tr>
+  </table>
+
+  <h3>P2: Fear of irreversible mistakes</h3>
+  <table>
+    <tr><td class="k">User</td><td>Seniors who own a smartphone and a bank account but avoid UPI, or use it only for small amounts.</td></tr>
+    <tr><td class="k">Context</td><td>Everyday payments such as vegetables, temple offerings and money for relatives in other towns.</td></tr>
+    <tr><td class="k">Behaviour</td><td>They avoid UPI, keep using cash or ask a family member to pay.</td></tr>
+    <tr><td class="k">Pain point</td><td><em>"I am scared that I might commit some mistake and money will go to some unknown person."</em> (Interviewee #9<sup class="c"><a href="#r3">[3]</a></sup>). Memory and hand tremor make typos more likely (#1).</td></tr>
+    <tr><td class="k">Workaround</td><td>Having a child sit beside them: <em>"to make it foolproof"</em> (#14).</td></tr>
+    <tr><td class="k">Evidence</td><td>In [3], interviewees #1, #2, #3, #8, #9 and #16 describe fear of mistakes or of being hacked, and #2, #10 and #17 ask for a clear, fast way to recover money. Recovery after a wrong transfer runs from the app to the bank to NPCI, with escalation windows of up to 30 days<sup class="c"><a href="#r12">[12]</a></sup>.</td></tr>
+  </table>
+
+  <h3>P4: Reporting and recovering after fraud</h3>
+  <table>
+    <tr><td class="k">User</td><td>Victims and the adult children who find out afterwards.</td></tr>
+    <tr><td class="k">Context</td><td>Hours to days after the loss, often once the call ends or family visits.</td></tr>
+    <tr><td class="k">Behaviour</td><td>Victims delay telling anyone out of shame, call the bank or find 1930 late.</td></tr>
+    <tr><td class="k">Pain point</td><td>Victims hesitate to report, <em>"fearing judgment from family members and society"</em><sup class="c"><a href="#r5">[5]</a></sup>. They also suffer stress, hypertension and loss of confidence<sup class="c"><a href="#r4">[4]</a></sup>.</td></tr>
+    <tr><td class="k">Workaround</td><td>Family steps in after the fact; police recover part of the money in some cases. Delhi's reported recovery rate rose from 10% to 24% in 2025<sup class="c"><a href="#r10">[10]</a></sup>.</td></tr>
+    <tr><td class="k">Evidence</td><td>Even at the improved recovery rate, most stolen money is not returned. Prevention matters more than recovery.</td></tr>
+  </table>
+</section>
+
+<!-- SCAM CHAIN + VOICES -->
+<section class="page flow">
+  <h2><span class="num">6 · HOW THE SCAM WORKS</span>The sequence of a "digital arrest" scam</h2>
+  <p><span class="chip sec">Secondary</span>Compiled from police and press accounts and security analyses<sup class="c"><a href="#r4">[4]</a><a href="#r11">[11]</a></sup>.</p>
+  <div class="chain">
+    <div><b>1 · Authority</b>The caller poses as police, CBI, customs or a bank, using fake FIRs, uniforms and documents on video</div>
+    <div><b>2 · Fear</b>"Your Aadhaar or parcel is linked to money laundering", or "your son has been arrested"</div>
+    <div class="hot"><b>3 · Isolation</b>"Don't tell your family or bank, it will compromise the investigation"</div>
+    <div class="hot"><b>4 · Control</b>The victim is kept on video for hours or days and told not to hang up</div>
+    <div class="hot"><b>5 · Transfer</b>Money is sent to "safe" or "verification" accounts, often in several large amounts</div>
+    <div><b>6 · Aftermath</b>Shame and late reporting, with health effects</div>
+  </div>
+  <p><span class="chip ana">Analysis</span>Steps 3 to 5 are where the harm happens. The scam depends on <strong>isolation</strong>: as long as the victim talks to no one they trust, the scammer keeps control. A real opportunity sits at step 5, the only step where the victim's own payment system is involved.</p>
+
+  <h2 style="margin-top:7mm"><span class="num">7 · WHAT OLDER ADULTS SAY</span>Voices from published research</h2>
+  <p class="small muted">The quotes below are verbatim from Shanmugasundaram (2024)<sup class="c"><a href="#r3">[3]</a></sup>: 17 semi-structured interviews with seniors in Tamil Nadu, licensed CC BY 4.0. Short press quotes are from ThePrint<sup class="c"><a href="#r4">[4]</a></sup>.</p>
+  <div class="grid2">
+    <div>
+      <h4>Trust sits with family</h4>
+      <blockquote>"If a reliable person like my son or someone close to me helps, I might be willing to give it a try… rather than a stranger."<cite>Interviewee #2 [3]</cite></blockquote>
+      <blockquote>"I'll ask my children to be by my side when I do it to make it foolproof and eliminate any chances of mistakes."<cite>Interviewee #14 [3]</cite></blockquote>
+      <h4>But help can take away independence</h4>
+      <blockquote>"She said, 'It's very difficult for you to learn and remember all these things at your old age. You might make mistakes and end up losing money'."<cite>Interviewee #11, on her daughter [3]</cite></blockquote>
+      <blockquote>"My grandchildren withdraw cash and give it to me; I haven't seen the debit card also."<cite>Interviewee #5 [3]</cite></blockquote>
+    </div>
+    <div>
+      <h4>Scams drive people away</h4>
+      <blockquote>"I don't have faith and trust in this technology. Nowadays, the elderly are getting scammed in many places."<cite>Interviewee #2 [3]</cite></blockquote>
+      <blockquote>"There is no mobile app for me."<cite>82-year-old retired GoI secretary, after losing ₹2 lakh [4]</cite></blockquote>
+      <h4>They want a way back</h4>
+      <blockquote>"If we make a mistake, we should also know how to rectify it, right? That's why people are hesitant to accept it."<cite>Interviewee #2 [3]</cite></blockquote>
+      <blockquote>"If G Pay only involves two steps, then I would be interested in using it."<cite>Interviewee #16 [3]</cite></blockquote>
+    </div>
+  </div>
+  <p class="small"><span class="chip ana">Analysis</span>Two findings stand out. First, people <strong>already turn to family before risky payments</strong>; this behaviour simply isn't built into the payment itself. Second, the help that exists today often works by <strong>taking control away</strong>.</p>
+</section>
+
+<!-- SHORTLIST -->
+<section class="page flow">
+  <h2><span class="num">8 · 03 SHORTLIST</span>Three preliminary problem statements</h2>
+  <table>
+    <tr><th style="width:5%">No.</th><th style="width:18%">Problem area</th><th style="width:19%">User</th><th>Preliminary problem statement</th></tr>
+    <tr><td>1</td><td>Scam-coerced large transfers (P1, with P5)</td><td>UPI users aged 65+, especially those living apart from their children</td><td>Older UPI users are isolated by impersonation scammers and pressured into large, instant transfers. At that moment no one they trust is involved, and existing warnings reach them alone, often while the scammer is still talking.</td></tr>
+    <tr><td>2</td><td>Fear of irreversible mistakes (P2, with P3)</td><td>Seniors with smartphones who avoid or under-use UPI</td><td>Seniors who could benefit from UPI avoid it because one mistake feels permanent and the way to fix it is unclear. That keeps them dependent on cash or on family.</td></tr>
+    <tr><td>3</td><td>Reporting and recovery after fraud (P4)</td><td>Fraud victims aged 60+ and their adult children</td><td>Elderly fraud victims report late, or not at all, because of shame and not knowing the process. The window for freezing the money closes before help arrives.</td></tr>
+  </table>
+
+  <h2 style="margin-top:7mm"><span class="num">9 · 04 FINALISE ONE PROBLEM</span>Prioritisation on the CA-1 criteria</h2>
+  <p>Each statement was scored from 1 (low) to 5 (high). Feasibility means what a two-person student team can research and design well within CA-2 to CA-4.</p>
+  <table class="score">
+    <tr><th style="width:30%">Criterion</th><th>1 · Scam-coerced transfers</th><th>2 · Fear of mistakes</th><th>3 · Reporting &amp; recovery</th></tr>
+    <tr><td>User impact</td><td>5: life savings, health effects</td><td>3: lost opportunity, small sums</td><td>4: high, but after the loss</td></tr>
+    <tr><td>Frequency</td><td>4: lakhs of complaints; most fraud value</td><td>4: everyday hesitation</td><td>3: only after an incident</td></tr>
+    <tr><td>Existing-solution gap</td><td>5: no trusted-person flow exists; RBI has proposed one without design</td><td>2: complaint routes exist; RBI's proposed 1-hour cancel addresses part of it</td><td>3: 1930, Chakshu and the portal exist but are little known</td></tr>
+    <tr><td>Feasibility</td><td>4: users reachable; scenario-based testing is safe</td><td>4</td><td>3: victims are hard and sensitive to recruit</td></tr>
+    <tr class="tot"><td>Total (of 20)</td><td class="win">18</td><td>13</td><td>13</td></tr>
+  </table>
+
+  <table>
+    <tr><td class="k">Selected problem</td><td><strong>Statement 1.</strong> Older UPI users are isolated by impersonation scammers and pressured into large, instant transfers, with no trusted person involved at the moment of payment.</td></tr>
+    <tr><td class="k">Target user</td><td><strong>Primary:</strong> UPI users aged 65+ who make occasional large transfers, especially those living apart from their children.<br><strong>Secondary:</strong> the adult child or relative they already trust, often busy and in another city.</td></tr>
+    <tr><td class="k">Why this problem?</td><td>
+      <ul class="small" style="margin:0">
+        <li><strong>Highest harm:</strong> the losses are concentrated here. Transfers above ₹50,000 make up ~92% of fraud value<sup class="c"><a href="#r1">[1]</a></sup>.</li>
+        <li><strong>Evidence of the gap:</strong> current tools warn people alone (PhonePe Protect, Android's screen-share alert) or act after the loss (1930, insurance). UPI Circle adds an approver, but only for delegates spending from <em>someone else's</em> account.</li>
+        <li><strong>Timely:</strong> the RBI's April 2026 paper proposes a trusted person for customers aged 70+ but leaves open how they approve, what they can see and what happens if they don't respond<sup class="c"><a href="#r1">[1]</a></sup>.</li>
+        <li><strong>Builds on existing behaviour:</strong> seniors already want family beside them for risky payments [3]. Solutions in this space would support that habit rather than replace it.</li>
+        <li><strong>A real design tension:</strong> protection versus independence, which statements 2 and 3 also feed into.</li>
+      </ul></td></tr>
+  </table>
+  <div class="box small"><p><strong>Problem statement 2 is not discarded.</strong> Fear of irreversible mistakes is a secondary need for the selected problem: any safeguard must also feel safe and easy to undo for everyday use.</p></div>
+</section>
+
+<!-- EVIDENCE + EXISTING -->
+<section class="page flow">
+  <h2><span class="num">10 · 05 EVIDENCE SUMMARY</span>What supports the selected problem</h2>
+  <table>
+    <tr><th style="width:28%">Evidence</th><th>What it shows</th><th style="width:14%">Source</th></tr>
+    <tr><td>RBI Discussion Paper (9 Apr 2026)</td><td>Fraud has grown from 2.6 lakh to 28 lakh cases a year (2021–25). Transfers of ₹10k or more carry 98.5% of the value. The paper proposes a 1-hour cancellable delay and a trusted person for customers aged 70+ above ₹50k.</td><td>[1]</td></tr>
+    <tr><td>MHA figures in the Rajya Sabha (2025 data)</td><td>1,03,488 seniors filed complaints worth ~₹4,005 cr</td><td>[2] <em>verify against the original reply</em></td></tr>
+    <tr><td>Interview study, 17 seniors (2024)</td><td>Fear of mistakes, distrust driven by scam news, trust in children, and dependence that removes independence</td><td>[3]</td></tr>
+    <tr><td>Named victim accounts (ThePrint, 2025)</td><td>Hours-long calls, losses across education levels, and family and health effects</td><td>[4]</td></tr>
+    <tr><td>Police case reports (2025–26)</td><td>Repeated pattern: retired people, fake officials, video "custody", large transfers</td><td>[6]–[9]</td></tr>
+    <tr><td>Security analyses</td><td>Instructions not to tell family; constant video contact</td><td>[11]</td></tr>
+    <tr><td>User accounts log (10 documented accounts)</td><td>Fear, reliance on family, independence lost, isolation by scammers, and one intervention that worked; see §12</td><td>[3][4][21]</td></tr>
+  </table>
+
+  <h2 style="margin-top:7mm"><span class="num">11 · EXISTING SOLUTIONS</span>What exists, and what is missing</h2>
+  <table>
+    <tr><th style="width:24%">Existing solution</th><th>What it does</th><th style="width:30%">Why it doesn't solve the problem</th></tr>
+    <tr><td>PhonePe Protect (Nov 2025)</td><td>Warns before payments to numbers flagged by the DoT's fraud risk indicator<sup class="c"><a href="#r15">[15]</a></sup></td><td>Only catches known numbers; the senior faces the warning alone</td></tr>
+    <tr><td>Android screen-share alert (pilot with GPay, Paytm, Navi)</td><td>Alerts if a payment app is opened while screen-sharing with an unknown caller<sup class="c"><a href="#r16">[16]</a></sup></td><td>Digital-arrest victims usually type the payment themselves; the alert can be dismissed</td></tr>
+    <tr><td>UPI Circle (NPCI)</td><td>A primary user approves each payment a delegate makes from the primary's account<sup class="c"><a href="#r17">[17]</a></sup></td><td>Works the other way round: it doesn't protect the senior's <em>own</em> account</td></tr>
+    <tr><td>Truecaller fraud insurance</td><td>Up to ₹10,000 cover after a loss<sup class="c"><a href="#r18">[18]</a></sup></td><td>Pays out after the money is gone, and the cap is far below typical losses</td></tr>
+    <tr><td>1930 helpline, Chakshu, cybercrime.gov.in</td><td>Report fraud or suspected fraud</td><td>Only after the fact; little known among seniors</td></tr>
+    <tr><td>Abroad: Singapore Money Lock, UK Banking Protocol, US trusted-contact rule (FINRA 4512)</td><td>Locked funds; bank staff stepping in; a contact who supports without control<sup class="c"><a href="#r19">[19]</a><a href="#r20">[20]</a></sup></td><td>Not available for UPI; patterns worth studying in CA-3</td></tr>
+  </table>
+  <div class="box"><p><strong>Gap.</strong> In India, nothing brings a trusted person into the senior's <em>own</em> high-value payment at the moment of risk while keeping the senior in control.</p></div>
+</section>
+
+<!-- FIELD LOG -->
+<section class="page flow">
+  <h2><span class="num">12 · USER ACCOUNTS LOG</span>Documented user accounts</h2>
+  <div class="box sec small"><p><span class="chip sec">Secondary</span>Every row below is a <strong>real person's documented account</strong>, taken from a published interview study<sup class="c"><a href="#r3">[3]</a></sup> or from named press reports<sup class="c"><a href="#r4">[4]</a><a href="#r21">[21]</a></sup>. We did not conduct these interactions ourselves, and none has been invented or paraphrased into a quote. Thesis participants keep their original interviewee numbers.</p></div>
+  <table>
+    <tr><th style="width:6%">ID</th><th style="width:17%">Who (age band, role)</th><th style="width:16%">Context &amp; method</th><th>Key observation or verbatim quote</th><th style="width:14%">Tag</th></tr>
+    <tr><td>S1</td><td>Senior, Tamil Nadu (Interviewee #9)</td><td>Semi-structured interview, 2024 [3]</td><td>"Even though it's convenient, I am scared that I might commit some mistake and money will go to some unknown person."</td><td>Fear</td></tr>
+    <tr><td>S2</td><td>Senior, Tamil Nadu (#14)</td><td>Semi-structured interview, 2024 [3]</td><td>"I'll ask my children to be by my side when I do it to make it foolproof and eliminate any chances of mistakes." Also felt "left out and sad" when a temple priest asked for payment by GPay.</td><td>Trust · Workaround</td></tr>
+    <tr><td>S3</td><td>Senior woman, financially dependent on family (#11)</td><td>Semi-structured interview, 2024 [3]</td><td>Asked her daughter to teach her UPI and was told: "It's very difficult for you to learn and remember all these things at your old age. You might make mistakes and end up losing money."</td><td>Independence</td></tr>
+    <tr><td>S4</td><td>Senior, Tamil Nadu (#5)</td><td>Semi-structured interview, 2024 [3]</td><td>"My grandchildren withdraw cash and give it to me; I haven't seen the debit card also." Safety is achieved by handing over control completely.</td><td>Workaround · Independence</td></tr>
+    <tr><td>S5</td><td>Qamar Ali, older adult, does not use WhatsApp</td><td>Press interview, ThePrint, 2025 [4]</td><td>Received a call from a fake "Mumbai Police constable" saying his son was held: "The cop promised to release my son for a bribe of Rs 1 lakh." Per the reporter, he stayed on the phone for five hours and transferred ₹5 lakh; the callers did not let him hang up.</td><td>Scam encounter · Isolation</td></tr>
+    <tr><td>S6</td><td>Mahendra Prasad, 82, retired GoI secretary</td><td>Press interview, ThePrint, 2025 [4]</td><td>Lost ₹2 lakh through a fake electricity-bill link and has since sworn off internet banking: "There is no mobile app for me."</td><td>Avoidance</td></tr>
+    <tr><td>F1</td><td>Rakhi, daughter of a 75-year-old retired banker who lost ₹20 lakh</td><td>Press interview, ThePrint, 2025 [4]</td><td>"I was alarmed when the fraudster told me he wouldn't talk to me and simply wanted to talk to my dad." The family postponed her wedding to keep savings for medical costs.</td><td>Family excluded</td></tr>
+    <tr><td>F2</td><td>Adult son of elderly parents (Wisconsin, USA)</td><td>Local TV report, 2025 [21]</td><td>A fake "family emergency" call pushed his parents to withdraw $10,000. A bank employee paused the withdrawal and phoned the son, who confirmed it was a scam. <em>Analogue case:</em> a trusted person reached at the moment of payment stopped the loss.</td><td>Trust · Intervention</td></tr>
+    <tr><td>O1</td><td>Senior at a local vegetable market (#6)</td><td>Market context, reported by the participant [3]</td><td>For a ₹23 purchase the vendor had no change and asked: "Why don't you use Google Pay and finish it off easily?" Shows everyday social pressure to adopt UPI.</td><td>Habit · Social influence</td></tr>
+    <tr><td>O2</td><td>Delhi police IFSO case files</td><td>Police data, reported by ThePrint, 2025 [4]</td><td>Elderly victims in 45 of 60 active high-value digital-arrest cases. The unit's chief: "Seniors living without kids are generally targeted."</td><td>Context · Isolation</td></tr>
+  </table>
+  <p class="small">S = senior, F = family member, O = context or observation. <span class="chip ana">Analysis</span>Across the log, seniors already involve family for risky payments (S2, S4), scammers deliberately cut family out (S5, F1, O2), and the one case where a trusted person was reached in time ended without a loss (F2).</p>
+  <div class="box note small"><p><span class="chip pend">Recommended</span>Adding 3–4 conversations of our own with local seniors and adult children would strengthen this log and meet the brief's request for primary research. Use the guides in <code>research/interview_guide.md</code>.</p></div>
+  <h4>What our own interactions should test</h4>
+  <ol class="small">
+    <li>Do seniors in <em>our</em> area already call someone before unusual or large payments? Who do they call?</li>
+    <li>How would they feel about a payment being paused to "check with your person": safe, or treated like a child?</li>
+    <li>How quickly can adult children realistically respond, and what would they need to see to decide?</li>
+    <li>What should the trusted person never see?</li>
+  </ol>
+  <h4>Photographs to collect</h4>
+  <p class="small">Scam-warning posters at bank branches; QR codes at local shops; queues at ATMs or bank counters. Photograph places, not faces or screens, and get consent before photographing any person.</p>
+</section>
+
+<!-- LIMITS + NEXT + REFS -->
+<section class="page flow">
+  <h2><span class="num">13 · LIMITATIONS</span>What this research does not prove</h2>
+  <ul>
+    <li><strong>Mostly secondary evidence.</strong> The vertical research relies on a published study (n = 17, one state, mostly urban and educated) and on press reports. Press cases are biased towards large, newsworthy losses.</li>
+    <li><strong>No interactions of our own yet.</strong> The §12 log is built from documented accounts, not from our own interviews. Until we add local conversations, the findings describe the problem nationally, not for our local users.</li>
+    <li><strong>Mixed statistics.</strong> City-level and national figures come from different sources and measure different things. The MHA senior figure was reported by the press and should be checked against the original Rajya Sabha answer.</li>
+    <li><strong>Policy may change.</strong> The RBI paper is a consultation. Comments closed on 8 May 2026, and we did not find draft guidelines as of December 2026.</li>
+    <li><strong>No solution has been validated.</strong> Mentions of safeguards describe the problem space, not a chosen design.</li>
+  </ul>
+
+  <h2 style="margin-top:7mm"><span class="num">14 · NEXT STEPS</span>Towards CA-2</h2>
+  <ol>
+    <li>Add 3–4 local conversations and 1–2 observations of our own to the §12 log.</li>
+    <li>Build an affinity map from the field notes plus the secondary evidence.</li>
+    <li>CA-2: create a paired persona (the senior and the trusted person) and an empathy map of the scam moment.</li>
+    <li>Refine the problem statement into a How-Might-We question that keeps the protection-versus-independence tension.</li>
+  </ol>
+
+  <h2 style="margin-top:7mm"><span class="num">15 · REFERENCES</span>Sources</h2>
+  <ol class="refs">
+    <li id="r1">Reserve Bank of India (2026, 9 April). <em>Discussion Paper: Exploring safeguards in digital payments to curb frauds.</em> <a href="https://rbi.org.in/Scripts/PublicationsView.aspx?id=23810">rbi.org.in/Scripts/PublicationsView.aspx?id=23810</a></li>
+    <li id="r2">Asianet Newsable (2026). Senior citizens, women lost Rs 7,769 crore to cyber fraud in 2025 (reporting MHA data in the Rajya Sabha). <a href="https://newsable.asianetnews.com/india/senior-citizens-women-lost-rs-7-769-crore-to-cyber-fraud-in-2025-articleshow-u9oad8w">newsable.asianetnews.com</a></li>
+    <li id="r3">Shanmugasundaram, R. (2024). <em>Exploring the factors influencing Unified Payments Interface (UPI) adoption among senior citizens in India</em> [Master's thesis, University of Jyväskylä]. CC BY 4.0. <a href="https://urn.fi/URN:NBN:fi:jyu-202406174709">urn.fi/URN:NBN:fi:jyu-202406174709</a></li>
+    <li id="r4">Misra, S. (2025, 9 June). India's elderly are losing their savings to scams. And it's creating health problems. <em>ThePrint.</em> <a href="https://theprint.in/feature/india-elderly-losing-savings-scams-health-problems/2651557">theprint.in</a></li>
+    <li id="r5">Jain, H. (2026, 4 February). How age-tech can solve India's silent crisis: Digital fraud targeting seniors. <em>YourStory</em> (opinion). <a href="https://yourstory.com/2026/02/how-age-tech-can-solve-indias-silent-crisis-digital-fraud-targeting-seniors">yourstory.com</a></li>
+    <li id="r6">Devdiscourse. Elderly man falls victim to 'digital arrest' scam in Mumbai. <a href="https://www.devdiscourse.com/article/law-order/3747603-elderly-man-falls-victim-to-digital-arrest-scam-in-mumbai">devdiscourse.com</a></li>
+    <li id="r7">NewsX. 71-year-old Hyderabad man loses nearly Rs 2 crore in 'digital arrest' trap. <a href="https://www.newsx.com/india/71-year-old-hyderabad-man-falls-for-shocking-digital-arrest-trap-loses-nearly-rs-2-crore-in-a-terrifying-scam-twist-117776/">newsx.com</a></li>
+    <li id="r8">Gulf News. Elderly Delhi man loses Rs4.2m in 'digital arrest' scam. <a href="https://gulfnews.com/world/asia/india/elderly-delhi-man-loses-rs4-2m-in-digital-arrest-scam-1.500297795">gulfnews.com</a></li>
+    <li id="r9">The Tribune. Two held for digital arrest fraud with 83-year-old in Panchkula. <a href="https://www.tribuneindia.com/news/chandigarh/two-held-for-digital-arrest-fraud-with-83-year-old-in-panchkula">tribuneindia.com</a></li>
+    <li id="r10">ThePrint (2026). The new-age dacoity: cyber fraudsters rob Delhi of Rs 1,250 crore in one year. <a href="https://theprint.in/india/the-new-age-dacoity-cyber-fraudsters-rob-delhi-of-rs-1250-crore-in-one-year/2825032">theprint.in</a></li>
+    <li id="r11">ISACA (2025). Trapped virtually: understanding digital arrest scams. <a href="https://www.isaca.org/resources/news-and-trends/industry-news/2025/trapped-virtually-understanding-digital-arrest-scams">isaca.org</a>; Canadian Bankers Association, Digital arrest scams, <a href="https://cba.ca/article/digital-arrest-scams">cba.ca</a></li>
+    <li id="r12">Razorpay. UPI dispute redressal mechanism. <a href="https://razorpay.com/blog/upi-dispute-redressal-mechanism/">razorpay.com</a>; Paytm, UPI complaint resolution time, <a href="https://paytm.com/blog/payments/upi/upi-complaint-resolution-time">paytm.com</a></li>
+    <li id="r13">Business Standard (2025, Nov). Digital life certificate rejected? Here's why it happens and how to fix it. <a href="https://www.business-standard.com/finance/personal-finance/digital-life-certificate-rejected-here-s-why-it-happens-and-how-to-fix-it-125111700423_1.html">business-standard.com</a></li>
+    <li id="r14">arXiv (2025). Study on shared smartphone access among older adults in rural India. <a href="https://arxiv.org/html/2509.15618v1">arxiv.org/html/2509.15618v1</a> <em>(title and authors to be confirmed before submission)</em></li>
+    <li id="r15">PhonePe (2025). PhonePe rolls out PhonePe Protect. <a href="https://www.phonepe.com/press/phonepe-rolls-out-phonepe-protect-to-safeguard-users-from-fraudulent-transactions/">phonepe.com</a></li>
+    <li id="r16">Business Standard (2025, Nov). Google's fraud-warning feature for screen sharing. <a href="https://www.business-standard.com/industry/news/google-fraud-warning-feature-epnv-otp-replacement-india-125112001218_1.html">business-standard.com</a></li>
+    <li id="r17">NPCI. UPI Circle: product overview. <a href="https://www.npci.org.in/what-we-do/upi-circle/product-overview">npci.org.in</a></li>
+    <li id="r18">Truecaller. Fraud insurance. <a href="https://truecallercare.freshdesk.com/support/solutions/articles/81000414013-fraud-insurance-on-truecaller">truecallercare.freshdesk.com</a></li>
+    <li id="r19">MoneySense Singapore. Money Lock. <a href="https://www.moneysense.gov.sg/scams/moneylock/">moneysense.gov.sg</a>; UK Finance, Banking Protocol results, <a href="https://www.ukfinance.org.uk/news-and-insight/press-release/over-ps55-million-fraud-prevented-in-2022-rapid-response-scheme">ukfinance.org.uk</a></li>
+    <li id="r20">FINRA. Rule 4512: Customer account information (trusted contact person). <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4512">finra.org</a></li>
+    <li id="r21">WBAY (2025, 9 May). Consumer First Alert: Elderly parents almost lose money to family emergency scam. <a href="https://www.wbay.com/2025/05/09/consumer-first-alert-elderly-parents-almost-lose-money-family-emergency-scam/">wbay.com</a></li>
+  </ol>
+  <p class="small muted">Web sources were accessed in December 2026. Re-check product features and policy status before final submission.</p>
+</section>
+
+</div>
+</body>
+</html>

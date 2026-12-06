@@ -1,0 +1,12 @@
+participant,role,age_band,task,success (1 / 0.5 assisted / 0),time_seconds,errors,felt_in_control (1-5),what they said (exact words),notes
+S1,senior,,T1 Pay the shop,,,,,,
+S1,senior,,T2 Big payment to someone new,,,,,,
+S1,senior,,T3 Change trusted person,,,,,,
+S2,senior,,T1 Pay the shop,,,,,,
+S2,senior,,T2 Big payment to someone new,,,,,,
+S2,senior,,T3 Change trusted person,,,,,,
+S3,senior,,T1 Pay the shop,,,,,,
+S3,senior,,T2 Big payment to someone new,,,,,,
+S3,senior,,T3 Change trusted person,,,,,,
+P1,trusted person,,T4 Respond to the alert,,,,,,
+P2,trusted person,,T4 Respond to the alert,,,,,,
