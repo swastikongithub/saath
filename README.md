@@ -7,6 +7,8 @@ It is designed around the **RBI discussion paper of April 2026**, which proposes
 > Student project for **PID803 Product Design Studio-II** by Swastik Singh. Instructor: Shreeya Singh.
 > Saath is a **fictional brand**. It is not affiliated with any bank, NPCI or UPI app.
 
+![Saath final screens](UI-v2/saath_final_screens.png)
+
 ## Design in Figma
 
 | What | Link |
@@ -40,8 +42,9 @@ It is designed around the **RBI discussion paper of April 2026**, which proposes
 | [`CA-1/`](CA-1/) | Problem discovery report (HTML + PDF) |
 | [`CA-2/`](CA-2/) | Paired persona and empathy map (HTML + PDF) |
 | [`CA-3/`](CA-3/) | IA, ideation, task flows and wireframes: written source for the Figma files |
-| [`UI-v2/`](UI-v2/) | Notes on the hi-fi redesign: palette, type, logo, decisions |
-| [`CA-4/`](CA-4/) | Final UI status, prototype guide, usability-test script and results template |
+| [`UI-v2/`](UI-v2/) | Notes on the hi-fi redesign, plus [all final screens](UI-v2/saath_final_screens.png) |
+| [`CA-4/`](CA-4/) | Case study ([PDF](CA-4/case_study.pdf), [text](CA-4/case_study.md), [images](CA-4/case_study_images/)), prototype guide, test script |
+| [`brand/`](brand/) | Logo sheet (PDF/PNG) and the mark as SVG |
 | [`research/`](research/) | Project plan, interview guides, secondary research synthesis |
 
 ## Design system at a glance

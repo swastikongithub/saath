@@ -49,12 +49,15 @@ It uses Smart Animate.
 
 Build these only if testing shows they're needed.
 
-## Exporting the case study
+## Exported files
 
-1. In Figma, open the page **02 · Brand & Case study**.
-2. Select the 9 frames **CS 00** to **CS 08**.
-3. Choose **File → Export frames to PDF**, and save it here as `case_study.pdf`.
-4. For Behance, export the same frames as PNG at 2x instead.
+- **`case_study.pdf`:** the case study, 9 pages, vector.
+- **`case_study_images/`:** the same 9 pages as 2x PNGs, ready for Behance.
+- **`case_study.md`:** the text version.
+- **`../UI-v2/saath_final_screens.pdf`** (and `.png`): all 15 final screens on one sheet.
+- **`../brand/`:**
+  - the logo sheet (PDF and PNG)
+  - the mark as SVG, in navy and ivory
 
 ## Still open (optional, makes it stronger)
 - **Run the real user test.** Then add the results as §8b and do iteration 2.
