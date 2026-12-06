@@ -1,6 +1,6 @@
 # Saath: CA-4 (Final UI, Prototype, Usability Test, Case Study)
 
-Figma file: https://www.figma.com/design/GvwiRwPU2JIzElMLM31ote (pages 00 Foundations, 01 Screens, 02 Brand)
+Figma file: https://www.figma.com/design/GvwiRwPU2JIzElMLM31ote (pages 00 Foundations, 01 Screens, 02 Brand & Case study)
 
 ## Status
 
@@ -8,13 +8,13 @@ Figma file: https://www.figma.com/design/GvwiRwPU2JIzElMLM31ote (pages 00 Founda
 |---|---|---|
 | 1 | Final UI | **Done.** 15 hi-fi screens, logo, splash. Notes: `../UI-v2/README.md` |
 | 2 | Interactive prototype | **Done.** See below |
-| 3 | Usability test (3 seniors + 2 trusted persons) | **Kit ready; you run it.** Script: `usability_test_script.md`. Results: `usability_results.csv` |
-| 4 | Iteration, before and after | Waiting for test results |
-| 5 | UX case study (PDF, optional Behance) | Waiting for test results; written from real data only |
+| 3 | Evaluation | **Expert review done** (Nielsen heuristics + WCAG 2.2 AA, 7 findings). **The user test has not been run**; the kit is ready (`usability_test_script.md`, `usability_results.csv`) |
+| 4 | Iteration, before and after | **Iteration 1 done**, from the expert review. The before versions are on 01 · Screens ("Iteration 1 · BEFORE") |
+| 5 | UX case study | **Done.** The text is `case_study.md`. The visual version is the 9 frames "CS 00–08" on 02 · Brand & Case study; export them to PDF from Figma |
 
 Your teacher's additions are done (6 Dec):
 - the **logo** (02 · Brand)
-- the **splash screen** with animation (S00a → S00)
+- the **splash screen** with the logo animation (S00·1 → S00)
 
 ## Prototype
 
@@ -49,8 +49,14 @@ It uses Smart Animate.
 
 Build these only if testing shows they're needed.
 
-## What you need to do next
+## Exporting the case study
 
-1. **Run the test.** Use the script, and record results in the CSV (or on a printout).
-2. Send me the filled CSV, plus any quotes.
-3. I'll fix the top 2–3 problems (keeping the before and after side by side) and write the case study from your data.
+1. In Figma, open the page **02 · Brand & Case study**.
+2. Select the 9 frames **CS 00** to **CS 08**.
+3. Choose **File → Export frames to PDF**, and save it here as `case_study.pdf`.
+4. For Behance, export the same frames as PNG at 2x instead.
+
+## Still open (optional, makes it stronger)
+- **Run the real user test.** Then add the results as §8b and do iteration 2.
+- Have a native speaker check the Hindi lines.
+- Do a trademark / image search for the logo.

@@ -67,15 +67,12 @@ It is designed around the **RBI discussion paper of April 2026**, which proposes
 
 - Every design claim is labelled **[RBI]** (from the RBI paper), **[Ev]** (evidence), **[Decision]** (a design hypothesis) or **[Assumption]**.
 - Personas are **fictional composites** built from published, cited accounts.
-- No primary research has been faked. The usability test (CA-4) is **planned, not yet run**, and results will be added only once they are real.
+- No primary research has been faked. CA-4's evaluation is an **expert review** by the designer. The usability test with users is **planned, not yet run**.
 
 ## Status
 
-- **Done:** CA-1, CA-2, CA-3, final UI, logo, splash animation, prototype.
-- **Next:**
-  1. the usability test with 3 seniors and 2 trusted persons
-  2. one round of iteration
-  3. the UX case study
+- **Done:** CA-1, CA-2, CA-3, CA-4 (final UI, logo, splash animation, prototype, expert review, iteration 1, and the case study in [`CA-4/case_study.md`](CA-4/case_study.md)).
+- **Open:** the usability test with 3 seniors and 2 trusted persons. The script is ready; results will be added only once they are real.
 
 ---
 
